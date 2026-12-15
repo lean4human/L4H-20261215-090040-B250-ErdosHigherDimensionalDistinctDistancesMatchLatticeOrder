@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261215-090040-B250-ErdosHigherDimensionalDistinctDistancesMatchLatticeOrder",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "3f9236b6761e9f1e238467db978103514e46676f939765d1b58df46faee5d35c",
+      "source": {
+        "revision": "12ecf285d41be0d05875d8dd14e63be9ec2e09b0",
+        "path": "README.md",
+        "sha256": "04b30722859050a63b49a8c716a46ed3791394f687d50d4dcaea0d5103407fd6",
+        "authors": [
+          "Paul Erdős"
+        ],
+        "locator": "Néhány geometriai problémáról, Section 1, p. 88, first paragraph. The 1975 article revisits the question at equation (7).",
+        "prior_credit": "Erdős supplied the lattice upper bound in 1946 and gave the matching lower bound conjecture explicitly in 1957. Solymosi and Vu proved higher-dimensional lower bounds. Tidor, Yu and Zakharov proved the matching exponent up to subpolynomial loss in dimension three."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each fixed $d$, do there exist constants $c_d,C_d>0$ such that $c_d n^{2/d}\\le f_d(n)\\le C_d n^{2/d}$ for all sufficiently large $n$?",
+          "title": "Erdős’s higher-dimensional distinct distances conjecture at the lattice order",
+          "value": "Fixes the multiplicative scale of the lattice conjecture and allows constants to depend on the fixed dimension."
+        },
+        "zh": {
+          "statement": "对每个固定维数 $d$，是否存在常数 $c_d,C_d>0$，使得对所有充分大的 $n$ 都有 $c_d n^{2/d}\\le f_d(n)\\le C_d n^{2/d}$？",
+          "title": "埃尔德什高维不同距离猜想的格点量级",
+          "value": "固定格点猜想的常数倍尺度，并允许常数依赖固定的维数。"
+        }
+      }
+    }
+  }
 }
