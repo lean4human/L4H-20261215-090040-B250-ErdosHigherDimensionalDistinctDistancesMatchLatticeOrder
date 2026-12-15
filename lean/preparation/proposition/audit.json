@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "三维是首个适用维数。维数一和二的格点估计各有独立尺度。",
+      "clause": "dimension",
+      "conclusion": "对于每个合格的 d，都要求关于该维数最少不同距离数的双边估计。",
+      "definitions": "欧氏空间由 d 个实坐标组成，Fin d 是坐标索引，并规定点间欧氏距离。",
+      "dependencies": "结论使用通常的实欧氏范数。坐标轴见证可用第一坐标，因为 d 至少为三。",
+      "hypotheses": "d 至少为三，在正整数范围内等价于原刊所写的 k 大于二。",
+      "nonvacuity": "每个 d 至少为三的欧氏空间都可在第一坐标轴上取任意有限数目的互异点。",
+      "quantifiers": "外层全称量化每个自然数维数，随后单独为该维数选择常数与阈值。",
+      "scope_and_credit": "维数范围来自埃尔德什 1957 年印刷第 88 页首段的 k 大于二。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "空集和单点集合都没有非对角点对。两点集合恰得到一个正距离。",
+      "clause": "distance-count",
+      "conclusion": "所得自然数是所有实际出现的点间正距离的种数。交换端点产生同一距离值。",
+      "definitions": "Finset 表示互异点组成的集合。offDiag 取不同的两点，image 合并相等的实数距离。",
+      "dependencies": "对称性使有序点对与原文无序点对给出相同距离像，度量分离性使互异点距离为正。",
+      "hypotheses": "点位于实欧氏空间且集合有限。定义允许共线、共面及任意仿射退化的构型。",
+      "nonvacuity": "取两个不同的轴上点可得到一个距离。等边三角形的全部点对也只贡献一个值。",
+      "quantifiers": "对一个给定的有限点集取其中的全部非对角点对，然后统一求距离像的基数。",
+      "scope_and_credit": "1957 年第 86 页用 i 小于 j 定义距离种数。第 88 页将该定义沿用到高维。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "正整数起点 n 等于一时最小值为零。Lean 还可用空集解释 n 等于零。",
+      "clause": "minimum",
+      "conclusion": "因此最小值由某个构型达到，并且每个恰含 n 点的构型都至少达到该值。",
+      "definitions": "集合收集所有可达到的距离种数。非空自然数集合的下确界等于其最小成员。",
+      "dependencies": "取 sInf 依赖自然数良序和候选集合有成员。点集见证来自欧氏空间中的坐标轴。",
+      "hypotheses": "冻结叙述规定 n 为正整数。目标维数至少为三保证对每个这样的 n 都有点集。",
+      "nonvacuity": "取第一坐标为 0 至 n 减一的轴上点可得到恰 n 点和 n 减一种距离。",
+      "quantifiers": "维数与点数给定后，候选自然数 m 要有一个基数恰为 n 的有限点集见证。",
+      "scope_and_credit": "1957 年开篇的最小值及第 88 页高维延拓，与 1975 年第 99 页的定义一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "若严格下界已成立则可直接用非严格下界。由非严格下界恢复严格形式时可折半 c。",
+      "clause": "positive-constants",
+      "conclusion": "比值在固定 d 的尾部同时有一个正下界和一个有限上界。",
+      "definitions": "c 是下界乘数，C 是上界乘数。两者各自严格为正，指数保持为实数二除以 d。",
+      "dependencies": "对正点数二除以 d 次幂为正，因此可除去该因子读作比值的双边界。",
+      "hypotheses": "两个乘数均为有限实数，其存在量词先于点数的全称量词。",
+      "nonvacuity": "若取 c 为零，下界会从距离种数非负自动得到。正性保留原猜想的实际要求。",
+      "quantifiers": "两个实数见证在固定 d 之后给出，随后由同一对见证处理阈值后的所有 n。",
+      "scope_and_credit": "1957 年首段写明上界 c_k 与下界 c'_k。两处下标允许常数随维数变化。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "单点的距离数为零，故正倍下界从 n 等于一开始会失败。渐近阈值处理了这一有限例外。",
+      "clause": "eventual-threshold",
+      "conclusion": "若先分别得到上下界的起始点，取两者的最大值即可得到 Lean 所需的公共阈值。",
+      "definitions": "从 N 开始的自然数尾部表示充分大的 n，同一尾部上两条不等式同时成立。",
+      "dependencies": "阈值后的全称要求依赖自然数有无限尾部，并允许对有限个初始点数作处理。",
+      "hypotheses": "将 N 与二取最大值即可限定到 n 至少为二，并保持同一个渐近命题。",
+      "nonvacuity": "每个自然数 N 都有无限多个 n 满足 N ≤ n，且每个此类 n 都有对应的点集。",
+      "quantifiers": "每个固定 d 及其常数可选择一个自然数阈值，阈值后的每个自然数都受同一估计约束。",
+      "scope_and_credit": "1957 年原刊讨论正确量级。末尾量词把该渐近读法明确写为随固定维数选择阈值。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "当 n 不是完整格点盒的点数时，从边长上取整的盒中取 n 个点也保持同一上界。",
+      "clause": "lattice-order",
+      "conclusion": "下界约束所有恰含 n 点的构型，上界由某个恰含 n 点的构型达到。二者合成格点常数倍量级。",
+      "definitions": "Real.rpow 的底数是 n 的实数转换，指数以实数作除法，距离种数最小值转为实数比较。",
+      "dependencies": "格点上界与平方在非负距离上的单射性相容。指数尺度只控制比值的对数除以对数点数。",
+      "hypotheses": "d 至少为三，尾部可取 n 至少为二，因此指数和底数皆为正，两个乘数也为正。",
+      "nonvacuity": "格点盒中平方距离是有界整数，给出真实上界。一般构型的正倍下界仍是冻结猜想的实质。",
+      "quantifiers": "对给定维数及选定常数，尾部的每个点数都必须同时满足两个方向的不等式。",
+      "scope_and_credit": "1946 年、1957 年和 1975 年均支持格点上界。显式常数倍下界猜想取自 1957 年。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "018480831fc1dc4908e489cb331f9dc19b3ad3f2df23bc2c849cacbcf2a86548",
+  "repository": "lean4human/L4H-20261215-090040-B250-ErdosHigherDimensionalDistinctDistancesMatchLatticeOrder",
+  "reviewer_operation": "site-review-Xt_X5WU0w7BxN9x1Yi0ycqs7R3UwOjx28wjrh7Tad8Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1957 年正文开篇先定义互异点之间的距离种数及其最小值，印刷第 88 页首段将定义推广到 k 大于二并明确写出同阶下界。格点上界对每个维数及任意正点数可构造，故下界猜想与冻结双边命题在固定维数的自然数尾部等价。原文严格不等号可通过缩小下界乘数、放大上界乘数来恢复。每个适用维数中点集非空性使 Lean 中的下确界保留原文最小值的含义。 https://users.renyi.hu/~p_erdos/1957-03.pdf#page=4",
+  "source_digest": "c35876d3483128980debe19bcb95bb0cb49674bb27b1c2a2f3f76c7b4d998430",
+  "target_id": "proposition"
+}
