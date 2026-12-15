@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Fix an integer $d\\ge 3$.",
+      "id": "dimension",
+      "lean_fragment": "∀ d : ℕ, 3 ≤ d →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a finite set $P\\subset\\mathbb{R}^d$, count only distances between distinct points, and count each value once.",
+      "id": "distance-count",
+      "lean_fragment": "noncomputable def distinctDistanceCount {d : ℕ} (P : Finset (EuclideanSpace ℝ (Fin d))) : ℕ :=\n  (P.offDiag.image fun pair => dist pair.1 pair.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each positive integer $n$, let $f_d(n)$ be the minimum of this count over all sets $P$ of exactly $n$ distinct points.",
+      "id": "minimum",
+      "lean_fragment": "noncomputable def minimumDistinctDistances (d n : ℕ) : ℕ :=\n  sInf {m : ℕ | ∃ P : Finset (EuclideanSpace ℝ (Fin d)),\n    P.card = n ∧ distinctDistanceCount P = m}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "do there exist constants $c_d,C_d>0$",
+      "id": "positive-constants",
+      "lean_fragment": "∃ c C : ℝ, 0 < c ∧ 0 < C ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all sufficiently large $n$?",
+      "id": "eventual-threshold",
+      "lean_fragment": "∃ N : ℕ, ∀ n : ℕ, N ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$c_d n^{2/d}\\le f_d(n)\\le C_d n^{2/d}$",
+      "id": "lattice-order",
+      "lean_fragment": "c * Real.rpow (n : ℝ) ((2 : ℝ) / (d : ℝ)) ≤ (minimumDistinctDistances d n : ℝ) ∧\n        (minimumDistinctDistances d n : ℝ) ≤ C * Real.rpow (n : ℝ) ((2 : ℝ) / (d : ℝ))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-03bdd6479e0b38786b580e91a2539d81a7d7eb5d",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the minimum over finite sets of the prescribed size and expresses the two positive multiplicative bounds with a threshold and constants chosen for each fixed dimension.",
+      "credit": "Paul Erdős gave the lattice upper bound in 1946, explicitly conjectured a matching lower bound in 1957, and revisited the question in 1975. József Solymosi and Van H. Vu proved lower bounds in higher dimensions. Jonathan Tidor, Hung-Hsun Hans Yu and Dmitrii Zakharov established the predicted exponent in three dimensions up to a subpolynomial factor.",
+      "motivation": "An integer lattice gives few different distances because all squared distances are integers in a short range. The conjecture asks whether every configuration in each fixed dimension at least three determines at least a positive constant times the lattice order.",
+      "statement": "For each fixed $d$, do there exist constants $c_d,C_d>0$ such that $c_d n^{2/d}\\le f_d(n)\\le C_d n^{2/d}$ for all sufficiently large $n$?",
+      "title": "Erdős’s higher-dimensional distinct distances conjecture at the lattice order"
+    },
+    "zh": {
+      "contribution": "形式化对指定点数的有限点集定义距离种数的最小值，并将双边估计写为每个固定维数各自选择两个正乘数和一个共同起始点数。",
+      "credit": "保罗·埃尔德什在一九四六年给出格点上界，一九五七年明确猜想有同阶下界，并在一九七五年重提此问。约瑟夫·绍约莫希和武河文证明了高维下界。乔纳森·蒂多尔、Hung-Hsun Hans Yu 和德米特里·扎哈罗夫证明了三维的预期指数，估计允许次多项式损失。",
+      "motivation": "整数格点间的平方距离落在一段有限的整数范围内，所以只出现少量不同距离。猜想问每个至少为三的固定维数中，任意点集的距离种数是否都至少达到格点量级的一个正倍数。",
+      "statement": "对每个固定维数 $d$，是否存在常数 $c_d,C_d>0$，使得对所有充分大的 $n$ 都有 $c_d n^{2/d}\\le f_d(n)\\le C_d n^{2/d}$？",
+      "title": "埃尔德什高维不同距离猜想的格点量级"
+    }
+  },
+  "repository": "lean4human/L4H-20261215-090040-B250-ErdosHigherDimensionalDistinctDistancesMatchLatticeOrder",
+  "review_scope": {
+    "boundary_cases": "d 等于三纳入，d 等于二排除。把 N 提高到至少二即可使用正整数尾部，避免单点零距离与正下界冲突。",
+    "correspondence": {
+      "conclusion": "给定 d 后可选择正实常数 c、C 及自然数 N，使每个 n 至少为 N 时，最小种数介于 n 的二除以 d 次幂的这两个倍数之间。",
+      "correspondence": "两语正文与 Lean 对象和量词对应。有限集合非对角距离像实现互异点的去重计数，自然数下确界取可达到的最小值，双边关系用合取表达。",
+      "definitions": "距离数取有限实欧氏点集中互异点对的距离像基数。f_d(n) 是恰含 n 点的构型可达到的最小种数。",
+      "hypotheses": "任取自然数维数 d 至少为三。点数取正整数，点集可为任意构型，包括仿射维数较低的构型。",
+      "reviewer": "site-review-Xt_X5WU0w7BxN9x1Yi0ycqs7R3UwOjx28wjrh7Tad8Q",
+      "scope": "覆盖所有固定 d 至少为三的常数倍猜想。已知格点上界使原文下界问句与双边命题等价。现代索引的固定维数指数问句是其逻辑后果。 https://www.erdosproblems.com/1083#problem_id",
+      "source_statement": "1957 年匈牙利原刊第 1 节印刷第 88 页首段给出 k 大于二时的格点上界，并明确提出相同指数的正倍下界。 https://users.renyi.hu/~p_erdos/1957-03.pdf#page=4"
+    },
+    "dependencies": "数学对应依赖欧氏距离的对称性和自然数良序。上界用有限整数格点盒和有界整数平方距离。1975 年式（7）提供同一上界及最佳性问句。 https://users.renyi.hu/~p_erdos/1975-25.pdf#page=3",
+    "domains": "维数和点数在 Lean 中是自然数，欧氏空间坐标和距离是实数，距离计数为自然数并提升到实数作比较。",
+    "nonvacuity": "每个适用维数下，任意点数都有轴上构型，故候选计数非空且其最小值可达到。自然数阈值后的点数仍有无限多个。",
+    "preparer": "site-publication-03bdd6479e0b38786b580e91a2539d81a7d7eb5d",
+    "reviewer": "site-review-Xt_X5WU0w7BxN9x1Yi0ycqs7R3UwOjx28wjrh7Tad8Q",
+    "source_sha256": "c35876d3483128980debe19bcb95bb0cb49674bb27b1c2a2f3f76c7b4d998430",
+    "target_digest": "3f9236b6761e9f1e238467db978103514e46676f939765d1b58df46faee5d35c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Néhány geometriai problémáról, Section 1, p. 88, first paragraph. The 1975 article revisits the question at equation (7).",
+    "path": "README.md",
+    "prior_credit": "Erdős supplied the lattice upper bound in 1946 and gave the matching lower bound conjecture explicitly in 1957. Solymosi and Vu proved higher-dimensional lower bounds. Tidor, Yu and Zakharov proved the matching exponent up to subpolynomial loss in dimension three.",
+    "revision": "03bdd6479e0b38786b580e91a2539d81a7d7eb5d",
+    "sha256": "c35876d3483128980debe19bcb95bb0cb49674bb27b1c2a2f3f76c7b4d998430"
+  },
+  "source_digest": "c35876d3483128980debe19bcb95bb0cb49674bb27b1c2a2f3f76c7b4d998430",
+  "sources": {
+    "README.md": {
+      "sha256": "c35876d3483128980debe19bcb95bb0cb49674bb27b1c2a2f3f76c7b4d998430"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nnoncomputable def distinctDistanceCount {d : ℕ} (P : Finset (EuclideanSpace ℝ (Fin d))) : ℕ :=\n  (P.offDiag.image fun pair => dist pair.1 pair.2).card\n\nnoncomputable def minimumDistinctDistances (d n : ℕ) : ℕ :=\n  sInf {m : ℕ | ∃ P : Finset (EuclideanSpace ℝ (Fin d)),\n    P.card = n ∧ distinctDistanceCount P = m}\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 3 ≤ d →\n    ∃ c C : ℝ, 0 < c ∧ 0 < C ∧\n      ∃ N : ℕ, ∀ n : ℕ, N ≤ n →\n        c * Real.rpow (n : ℝ) ((2 : ℝ) / (d : ℝ)) ≤ (minimumDistinctDistances d n : ℝ) ∧\n        (minimumDistinctDistances d n : ℝ) ≤ C * Real.rpow (n : ℝ) ((2 : ℝ) / (d : ℝ))\n",
+    "state": "preparing",
+    "target_digest": "3f9236b6761e9f1e238467db978103514e46676f939765d1b58df46faee5d35c"
+  },
+  "target_id": "proposition"
+}
